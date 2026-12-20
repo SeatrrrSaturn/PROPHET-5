@@ -19,6 +19,7 @@ Designed and developed by **Seater Saturn**.
 - Hardware-style Prophet-5 Rev 3.3 editor (1960 x 860): walnut cheek-to-cheek rail with the silver `prophet-5` badge, dark gunmetal panel with rounded white silkscreen group frames and small labels next to every control, knurled silver-cap knobs with 0-10 dial scales, black paddle switches with orange tips, illuminated buttons, rubberised pitch / mod wheels and a 61-key C2-C7 ivory keybed
 - Panel layout follows the Rev 3.3 signal flow: POLY-MOD, LFO, WHEEL-MOD on the left; OSCILLATOR A, OSCILLATOR B, GLIDE, UNISON in the centre-left; MIXER, FILTER (with filter ADSR) and AMPLIFIER (with amp ADSR) across the centre-right; MASTER TUNE, A-440, CASSETTE, RELEASE, VOLUME, TUNE on the right; PROGRAMMER strip across the bottom centre
 - On-screen keyboard and performance wheels are playable with the mouse; keys light warm amber from MIDI input / on-screen play and follow envelope level
+- PITCH and MOD wheels track incoming MIDI in real time: pitch bend (springs back to centre on release) and CC1 mod wheel drive both the sound and the wheel positions on screen
 - Full parameter state and patch persistence through VST3 state
 
 ![Sync Lead](assets/p5_ui_sync.png)

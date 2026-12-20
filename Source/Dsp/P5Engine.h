@@ -109,6 +109,7 @@ namespace p5
         }
         float lfoMeterValue() const { return lfoMeter.load (std::memory_order_relaxed); }
         float modWheelValue() const { return modWheel.load (std::memory_order_relaxed); }
+        float pitchBendValue() const { return pitchBend.load (std::memory_order_relaxed); }
 
     private:
         void smoothParams (float k);

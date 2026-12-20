@@ -773,17 +773,20 @@ private:
 //==============================================================================
 // Pitch / Mod wheel
 //==============================================================================
-class P5Wheel : public Component
+class P5Wheel : public Component, private Timer
 {
 public:
     P5Wheel (Prophet5Processor& processor, bool isPitch)
         : proc (processor), pitch (isPitch)
     {
         setMouseCursor (MouseCursor::UpDownResizeCursor);
+        value = readMidiValue();
+        startTimerHz (30);
     }
 
     void paint (Graphics& g) override
     {
+        if (! dragging) value = readMidiValue();
         const float w = (float) getWidth(), h = (float) getHeight();
         const float cx = w * 0.5f;
         const float slotTop = 4.0f, slotH = h - 34.0f;
@@ -893,6 +896,24 @@ public:
     }
 
 private:
+    float readMidiValue() const
+    {
+        // Pitch bend is stored in semitones (+/-2), mod wheel as 0..1.
+        return pitch ? clampf (proc.uiPitchBend() / 2.0f, -1.0f, 1.0f)
+                     : clampf (proc.uiModWheel(), 0.0f, 1.0f);
+    }
+
+    void timerCallback() override
+    {
+        if (dragging) return;
+        const float v = readMidiValue();
+        if (std::abs (v - value) > 1.0e-4f)
+        {
+            value = v;
+            repaint();
+        }
+    }
+
     void send()
     {
         if (pitch) proc.uiSetPitchBend (0.0f);

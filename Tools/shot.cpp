@@ -87,6 +87,24 @@ int main (int argc, char** argv)
         auto f = dir.getChildFile ("p5_ui_keys.png");
         std::cout << "snapshot3 " << (savePng (img, f) ? "ok" : "FAILED") << " " << f.getFullPathName() << std::endl;
     }
+    // Fourth shot: pitch bend + mod wheel coming from MIDI move the UI wheels.
+    proc.loadPatch (0);
+    {
+        juce::AudioBuffer<float> audio (2, 512);
+        juce::MidiBuffer midi;
+        midi.addEvent (juce::MidiMessage::pitchWheel (1, 8192 + 4096), 0);   // +1 semitone
+        midi.addEvent (juce::MidiMessage::controllerEvent (1, 1, 100), 0);   // mod wheel 100/127
+        audio.clear();
+        proc.processBlock (audio, midi);
+    }
+    {
+        std::unique_ptr<juce::AudioProcessorEditor> ed (proc.createEditor());
+        ed->setSize (1960, 860);
+        auto img = ed->createComponentSnapshot (ed->getLocalBounds(), true, 1.0f);
+        auto f = dir.getChildFile ("p5_ui_midi.png");
+        std::cout << "snapshot4 " << (savePng (img, f) ? "ok" : "FAILED") << " " << f.getFullPathName() << std::endl;
+    }
+
     proc.uiAllNotesOff();
     return 0;
 }

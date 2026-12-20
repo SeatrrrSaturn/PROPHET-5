@@ -50,6 +50,7 @@ public:
     float uiKeyEnv (int note) const { return engine.keyEnvValue (note); }
     float uiLfo() const { return engine.lfoMeterValue(); }
     float uiModWheel() const { return engine.modWheelValue(); }
+    float uiPitchBend() const { return engine.pitchBendValue(); }
 
     void uiNoteOn (int note);
     void uiNoteOff (int note);
